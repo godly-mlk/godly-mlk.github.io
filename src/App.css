@@ -596,3 +596,41 @@ p {
     font-size: 1.65rem;
   }
 }
+
+.project-card {
+  cursor: pointer;
+}
+
+.project-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-repo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.project-repo-btn img {
+  width: 13px;
+  height: 13px;
+  opacity: 0.85;
+}
+
+.project-repo-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.project-repo-btn:hover img {
+  opacity: 1;
+}

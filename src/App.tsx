@@ -9,6 +9,7 @@ interface Project {
   tag: string
   desc: Record<Lang, string>
   url: string
+  repoUrl?: string
   icon: ReactNode
 }
 
@@ -79,6 +80,7 @@ const projects: Project[] = [
       한국어: 'Spotify 트랙 정규화 및 Last.fm 스크로블링',
     },
     url: 'https://purgefm.onrender.com',
+    repoUrl: 'https://github.com/godly-mlk/PurgeFM',
     icon: <PurgeFmIcon />,
   },
 ]
@@ -230,22 +232,43 @@ function App() {
           <h2>{lang === 'en' ? 'Projects' : '프로젝트'}</h2>
           <div className="project-list">
             {projects.map((project) => (
-              <a
+              <div
                 key={project.id}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                role="link"
+                tabIndex={0}
                 className="project-card"
+                onClick={() => window.open(project.url, '_blank', 'noopener,noreferrer')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    window.open(project.url, '_blank', 'noopener,noreferrer')
+                  }
+                }}
               >
                 <div className="project-icon-wrap">{project.icon}</div>
                 <div className="project-body">
                   <div className="project-top">
                     <h3>{project.title} ↗</h3>
-                    <span className="tech-tag">{project.tag}</span>
+                    <div className="project-actions">
+                      <span className="tech-tag">{project.tag}</span>
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-repo-btn"
+                          title={lang === 'en' ? 'View source on GitHub' : 'GitHub 저장소 보기'}
+                          aria-label={`${project.title} GitHub repository`}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <img src="/github-light.svg" alt="" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                   <p>{project.desc[lang]}</p>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </section>
