@@ -13,11 +13,20 @@ interface Project {
   icon: ReactNode
 }
 
+interface TechItem {
+  name: string
+  icon: string
+}
+
 const DISCORD_HANDLE = 'cstddef'
 const SPOTIFY_URL =
   'https://open.spotify.com/user/31ssjpwvbyhqpubvhtqosxmzd2me?si=e5474ba04af94358'
 
-const techStack = ['Node.js', 'TypeScript', 'React']
+const techStack: TechItem[] = [
+  { name: 'Node.js', icon: '/node.webp' },
+  { name: 'TypeScript', icon: '/ts.png' },
+  { name: 'React', icon: '/react.webp' },
+]
 
 const links = [
   {
@@ -200,8 +209,9 @@ function App() {
           <h2>{lang === 'en' ? 'Usually works with :' : '이런 도구로 개발해요 :'}</h2>
           <div className="stack-list">
             {techStack.map((item) => (
-              <span key={item} className="stack-chip">
-                {item}
+              <span key={item.name} className="stack-chip">
+                <img src={item.icon} alt="" aria-hidden="true" className="stack-icon" />
+                <span>{item.name}</span>
               </span>
             ))}
           </div>
