@@ -22,7 +22,7 @@ const links = [
   {
     id: 'github',
     label: 'GitHub',
-    url: 'https://github.com/milkydevFS',
+    url: 'https://github.com/godly-mlk',
     icon: '/github-light.svg',
   },
   {
